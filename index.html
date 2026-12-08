@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELBORG STORE Content Plan</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: black page, logo blue + orange accents. Sticky bar with three sections (Videos / Posts / Website), one card per selected item, blue card header with orange tag. */
+:root {
+  --bg: #0A0A0A;
+  --fg: #FFFFFF;
+  --muted: #A9AFBB;
+  --line: #2B2F3A;
+  --blue: #2F5DB8;
+  --blue-soft: #7FA2EE;
+  --orange: #F9A21E;
+  --display: "Marcellus", "Cairo", Georgia, serif;
+  --body: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.85; }
+a { color: var(--blue-soft); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+.top { padding: 56px 24px 36px; border-bottom: 4px solid var(--blue); }
+.top-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.brand { align-self: flex-end; display: flex; align-items: center; gap: 14px; direction: ltr; }
+.brand img { display: block; width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--blue); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.22em; color: var(--fg); }
+.brand b i { font-style: normal; color: var(--orange); }
+.by { align-self: flex-end; direction: ltr; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--orange); padding-bottom: 4px; }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 46px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+h1 .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.2em; display: inline-block; direction: ltr; color: var(--orange); }
+
+.goal { max-width: 880px; margin: 0 auto; padding: 28px 24px 8px; }
+.goal-box { border: 1px solid var(--blue); border-right: 6px solid var(--orange); border-radius: 6px; background: #101218; padding: 26px 28px; }
+.goal-box h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.5; }
+.goal-box h2 .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.14em; direction: ltr; display: inline-block; color: var(--orange); }
+.goal-box p { margin: 0 0 12px; max-width: 70ch; }
+.goal-box ul { margin: 0 0 12px; padding-inline-start: 22px; }
+.goal-box li { margin-bottom: 4px; }
+.goal-box .phase { color: var(--blue-soft); font-weight: 700; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; direction: ltr; }
+.tag.kind { background: transparent; color: #fff; border: 1px solid #fff; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
+.switch, .chips, .field-top { direction: ltr; }
+.switch { display: flex; gap: 10px; flex-wrap: wrap; }
+.switch button {
+  font: inherit; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+  padding: 0 20px; border: 1px solid var(--blue-soft); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.switch button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chips { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.chip {
+  flex: 0 0 auto; scroll-snap-align: start; cursor: pointer;
+  font: inherit; font-size: 14px; direction: ltr;
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 2px 16px 2px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.chip .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--blue-soft); font-size: 12px; }
+.chip:hover { background: #14161d; }
+.chip[aria-selected="true"] { background: var(--orange); border-color: var(--orange); color: #111; }
+.chip[aria-selected="true"] .n { border-color: #111; }
+
+main { max-width: 880px; margin: 0 auto; padding: 44px 24px 90px; }
+.card { border: 1px solid var(--line); border-radius: 6px; background: #101218; overflow: hidden; }
+.card-head { padding: 30px; background: var(--blue); color: #fff; display: flex; flex-direction: column; gap: 12px; }
+.tag { align-self: flex-start; direction: ltr; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; background: var(--orange); color: #111; font-weight: 700; padding: 0 14px; border-radius: 999px; }
+.card-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(26px, 6vw, 40px); line-height: 1.2; letter-spacing: 0.06em; direction: ltr; text-align: left; }
+.fields { display: grid; }
+.field { padding: 30px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.field:first-child { border-top: 0; }
+.field-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.field h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; direction: ltr; color: var(--orange); }
+.copy { font: inherit; font-size: 14px; cursor: pointer; padding: 0 16px; border: 1px solid var(--blue-soft); border-radius: 999px; background: transparent; color: var(--fg); }
+.copy:hover { background: var(--blue); border-color: var(--blue); }
+.text { white-space: pre-wrap; margin: 0; max-width: 68ch; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.pager button { font: inherit; cursor: pointer; padding: 2px 22px; border: 1px solid var(--blue-soft); border-radius: 999px; background: var(--bg); color: var(--fg); }
+.pager button:hover { background: var(--blue); border-color: var(--blue); }
+.pager button[disabled] { opacity: 0.3; cursor: default; background: var(--bg); }
+
+footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); letter-spacing: 0.06em; }
+footer span { direction: ltr; display: inline-block; color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .top { padding: 36px 20px 26px; }
+  .card-head, .field { padding: 22px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><img src="logo.png" alt="ELBORG STORE"><b>ELBORG <i>STORE</i></b></div>
+    <span class="by">by Nada Ayman</span>
+    <h1>كونتنت متجر البرج <span class="en">ELBORG STORE</span></h1>
+  </div>
+</header>
+
+<section class="goal" aria-label="Strategy">
+  <div class="goal-box">
+    <h2>أول 30 يوم: <span class="en">AWARENESS</span></h2>
+    <p>الهدف في الشهر الأول مش البيع، الهدف إننا نعرّف الناس بمتجر البرج في مصر كلها ونكبّر الصفحة: متابعين، لايكات، حفظ ومشاركات. لما الصفحة تبقى مليانة ناس وتفاعل، الموقع يبقى شكله موثوق وساعتها نبدأ نبيع عليه.</p>
+    <p>عشان كده كل المحتوى هنا بيمشي في 4 اتجاهات بس:</p>
+    <ul>
+      <li><b>نصايح:</b> حاجات بسيطة الناس تحفظها وتبعتها لبعض.</li>
+      <li><b>مقارنات وفروقات:</b> أبيض ولا أصفر، أصلي ولا مقلد، قبل وبعد.</li>
+      <li><b>حل مشاكل:</b> اللمبة بتبرق، الفيشة بتسخن، غلطات الشقة الجديدة.</li>
+      <li><b>عروض خفيفة:</b> عروض وباندلات من غير ضغط بيع.</li>
+    </ul>
+    <p><span class="phase">أول 15 يوم (فيديوهات 1 لـ5):</span> مقارنة ونصيحة وحل مشكلة: الأبيض والأصفر، مقاس النجفة، الأصلي والمقلد، قبل وبعد، واسأل الفني. والبوستات 1 و5 و7 و10.<br>
+    <span class="phase">من 16 لـ30 يوم (فيديوهات 6 لـ10):</span> قايمة الشقة، 5 غلطات، نفس الوش 3 إضاءات، السكيت الكوميدي، ونجفة الأسبوع. والبوستات 2 و3 و4 و6 و8 و9.</p>
+    <p>الدعوة في الكابشن (CTA) خلال الشهر الأول بتتنوع حسب البوست (متابعة، حفظ، مشاركة، أو سؤال في الكومنتات)، ومش لازم تتكرر في كل كابشن. رقم الواتساب ورابط الموقع موجودين بشكل ثانوي. التصنيف على كل عنصر (نصيحة، مقارنة، حل مشكلة، عرض…) بيبيّن دوره في الخطة.</p>
+    <p>المؤشرات اللي بنتابعها: الوصول، الحفظ، المشاركة، ومتابعين جدد. الأرقام المستهدفة نحددها مع العميل بعد أول أسبوعين.</p>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="switch" role="group" aria-label="القسم">
+      <button id="btnVideos" type="button" aria-pressed="true">Videos · 10</button>
+      <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
+      <button id="btnWeb" type="button" aria-pressed="false">Website · 10</button>
+    </div>
+    <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
+  </div>
+</div>
+
+<main>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<footer>Content plan for <span>ELBORG STORE</span> · <span>by Nada Ayman</span></footer>
+
+<script>
+/* Field kinds: "text" = copy. Fields without a value are not shown. */
+var VIDEO_FIELDS = [
+  ["concept", "Creative Concept", "text"],
+  ["script", "Script", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"]
+];
+var POST_FIELDS = [
+  ["brief", "Design Brief", "text"],
+  ["copy", "Creative Copy", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"]
+];
+var WEB_FIELDS = [
+  ["spec", "Size & Placement", "text"],
+  ["brief", "Design Brief", "text"],
+  ["copy", "Copy", "text"],
+  ["notes", "Notes", "text"]
+];
+
+var DATA = {
+  videos: [
+    { id: "v1", kind: "Comparison", short: "Warm vs Cool", title: "Warm vs Cool Light", tag: "Reel 1", fields: VIDEO_FIELDS },
+    { id: "v2", kind: "Tip", short: "Chandelier Size", title: "Chandelier Size", tag: "Reel 2", fields: VIDEO_FIELDS },
+    { id: "v3", kind: "Comparison", short: "Real vs Fake Cable", title: "Real vs Fake Cable", tag: "Reel 3", fields: VIDEO_FIELDS },
+    { id: "v4", kind: "Comparison", short: "Before & After", title: "Before & After", tag: "Reel 4", fields: VIDEO_FIELDS },
+    { id: "v5", kind: "Problem Solving", short: "Ask The Technician", title: "Ask The Technician", tag: "Reel 5 · Series", fields: VIDEO_FIELDS },
+    { id: "v6", kind: "Tip", short: "Apartment Checklist", title: "Apartment Checklist", tag: "Reel 6", fields: VIDEO_FIELDS },
+    { id: "v7", kind: "Problem Solving", short: "5 Wiring Mistakes", title: "5 Wiring Mistakes", tag: "Reel 7", fields: VIDEO_FIELDS },
+    { id: "v8", kind: "Comparison", short: "Same Face, 3 Lights", title: "Same Face, 3 Lights", tag: "Reel 8", fields: VIDEO_FIELDS },
+    { id: "v9", kind: "Entertainment", short: "Client Translator", title: "Client Translator", tag: "Reel 9 · Skit", fields: VIDEO_FIELDS },
+    { id: "v10", kind: "Offer", short: "Chandelier of the Week", title: "Chandelier of the Week", tag: "Reel 10 · Weekly", fields: VIDEO_FIELDS }
+  ],
+  posts: [
+    { id: "p1", kind: "Intro", short: "Meet The Store", title: "Meet Elborg Store", tag: "Post 1", fields: POST_FIELDS },
+    { id: "p2", kind: "Offer", short: "Offer of the Month", title: "Offer of the Month", tag: "Post 2 · Offer", fields: POST_FIELDS },
+    { id: "p3", kind: "Offer", short: "Bundle", title: "Chandelier + Bulbs Bundle", tag: "Post 3 · Offer", fields: POST_FIELDS },
+    { id: "p4", kind: "Offer", short: "Website Code", title: "Website Discount Code", tag: "Post 4 · Offer", fields: POST_FIELDS },
+    { id: "p5", kind: "Product", short: "Chandelier", title: "Featured Chandelier", tag: "Post 5 · Product", fields: POST_FIELDS },
+    { id: "p6", kind: "Product", short: "Spots & Magnetic", title: "Spots & Magnetic Track", tag: "Post 6 · Product", fields: POST_FIELDS },
+    { id: "p7", kind: "Comparison", short: "Real vs Fake", title: "Real vs Fake", tag: "Post 7", fields: POST_FIELDS },
+    { id: "p8", kind: "Trust", short: "Shipping & Payment", title: "Shipping & Payment", tag: "Post 8", fields: POST_FIELDS },
+    { id: "p9", kind: "Proof", short: "Customer Review", title: "Customer Review", tag: "Post 9", fields: POST_FIELDS },
+    { id: "p10", kind: "Tip", short: "Finishing Checklist", title: "Finishing Checklist", tag: "Post 10 · Carousel", fields: POST_FIELDS }
+  ],
+  web: [
+    { id: "w1", short: "Covers Overview", title: "Covers We Need", tag: "Website 1", fields: WEB_FIELDS },
+    { id: "w2", short: "Hero Banner", title: "Hero Banner", tag: "Website 2", fields: WEB_FIELDS },
+    { id: "w3", short: "14 Collection Tiles", title: "14 Collection Tiles", tag: "Website 3", fields: WEB_FIELDS },
+    { id: "w4", short: "Trust Banner", title: "Trust Banner", tag: "Website 4", fields: WEB_FIELDS },
+    { id: "w5", short: "About Cover", title: "About Page Cover", tag: "Website 5", fields: WEB_FIELDS },
+    { id: "w6", short: "Offer Banner", title: "Offer Banner", tag: "Website 6", fields: WEB_FIELDS },
+    { id: "w7", short: "Social Preview", title: "Social Preview Image", tag: "Website 7", fields: WEB_FIELDS },
+    { id: "w8", short: "Product Photos", title: "Product Photo Standard", tag: "Website 8", fields: WEB_FIELDS },
+    { id: "w9", short: "Policy Pages", title: "Policy Pages", tag: "Website 9", fields: WEB_FIELDS },
+    { id: "w10", short: "Logo & Favicon", title: "Logo & Favicon", tag: "Website 10", fields: WEB_FIELDS }
+  ]
+};
+
+var PHONE = "01091335522";
+var SITE = "https://alborgstore.myshopify.com/";
+
+var VALUES = {
+  /* ---------- VIDEOS ---------- */
+  v1: {
+    concept: `نفس الأوضة (أو نفس الحيطة) بلمبة أبيض ثم أصفر ثم وورم، وبيبان الفرق في الإحساس.
+الفكرة تعليمية وسريعة، وتشرح الاختيار من غير مصطلحات تقنية.`,
+    script: `الهوك (أول ثانيتين):
+«لمبة واحدة ممكن تبوّظ شكل أوضتك»
+
+مشهد 1: الأوضة بإضاءة بيضاء ونكتب «للمطبخ والشغل»
+مشهد 2: نفس الأوضة بإضاءة صفراء ونكتب «للصالة والنوم»
+مشهد 3: وورم (بين الاتنين) ونكتب «لو مش متأكدة، دي أأمن»
+مشهد 4: الفني يقول: «تعالي المحل وهنجرّب اللمبة قدامك»`,
+    caption: `لمبة بيضا ولا صفرا؟ 💡
+الحاجة الصغيرة دي بتغيّر إحساس الأوضة كلها.
+اسألينا على واتساب: ${PHONE}`,
+    notes: `تصوير من نفس الزاوية بالظبط للأوضة الثلاثة.
+ثبّتي الكاميرا (ترايبود) وغيّري اللمبة بس، وإعدادات الكاميرا ثابتة عشان الفرق ما يتأثرش بالتعريض.`
+  },
+  v2: {
+    concept: `إزاي تختاري مقاس النجفة من غير ما تغلطي: قاعدة بسيطة بالمسافات وبمثال حقيقي في المحل.`,
+    script: `الهوك:
+«اشتريتي نجفة وطلعت كبيرة؟ ده بسبب الغلطة دي»
+
+مشهد 1: شريط قياس على أرض الأوضة (طول × عرض)
+مشهد 2: نكتب القاعدة على الشاشة (القاعدة النهائية نتأكد منها مع الفني)
+مشهد 3: ارتفاع السقف وارتفاع التعليق
+مشهد 4: نجفة مناسبة وأخرى صغيرة قوي أو كبيرة، ونعرض الفرق
+الخاتمة: «ابعتيلنا مقاس أوضتك ونرشحلك»`,
+    caption: `قبل ما تشتري النجفة، قيسي الأول 📏
+ابعتي مقاس أوضتك على واتساب ${PHONE} ونرشحلك الأنسب.`,
+    notes: `القاعدة اللي تتكتب على الشاشة لازم الفني يأكدها قبل التصوير.
+نبعد عن أي أرقام ما اتراجعتش.`
+  },
+  v3: {
+    concept: `كشف بسيط للفرق بين الكابل الأصلي والمقلد: القطاع والنحاس وبيانات اللفة.
+الفيديو بيبني الثقة، وهو أهم فيديو للبيع أونلاين.`,
+    script: `الهوك:
+«السلك اللي جوه حيطتك... متأكدة إنه أصلي؟»
+
+مشهد 1: سلكين جنب بعض (واحد أصلي من عندنا وواحد مقلد)
+مشهد 2: قطع الطرف وعرض القطاع (النحاس اللامع مقابل المعدن الرخيص)
+مشهد 3: قراءة البيانات المطبوعة على السلك
+مشهد 4: الفني: «الأرخص دلوقتي ممكن يغلى عليكي بعدين»`,
+    caption: `الأصلي ولا المقلد؟ ⚡
+الكهرباء مفيهاش تجارب. اطلبي من متجر حقيقي بضمان.
+واتساب: ${PHONE}`,
+    notes: `لازم الفني يراجع كل جملة بتتقال عن الأمان.
+نعرض فقط اللي نقدر نثبته قدام الكاميرا، ومن غير ذكر اسم أي براند منافس.`
+  },
+  v4: {
+    concept: `نفس الأوضة قبل وبعد تغيير الإضاءة، أقوى محتوى بصري في المجال.`,
+    script: `الهوك:
+«نفس الأوضة، لمبة مش هي هي»
+
+مشهد 1: الأوضة بإضاءة عادية (إضاءة سقف وحيدة)
+مشهد 2: انتقال سريع (قطع على الإضاءة)
+مشهد 3: الأوضة بسبوتات وإضاءة جانبية وستريب
+مشهد 4: ذكر المنتجات المستخدمة بأسمائها على الشاشة`,
+    caption: `قبل وبعد... الإضاءة بتعمل الفرق ✨
+عاوزة نفس الشكل في بيتك؟ اكتبيلنا على واتساب: ${PHONE}`,
+    notes: `أفضل صورة تتصور في بيت عميلة حقيقية (بإذنها)، أو غرفة تجربة في المحل.
+نفس الزاوية ونفس وقت اليوم.`
+  },
+  v5: {
+    concept: `سلسلة أسبوعية: عميلة بتسأل على واتساب والفني بيرد في 30 ثانية.
+بتبني صورة المتجر كمرجع مش بس بائع.`,
+    script: `الهوك:
+«سألتنا: ليه اللمبة بتبرق؟»
+
+مشهد 1: سكرين الواتساب (سؤال حقيقي بعد إذن العميلة)
+مشهد 2: الفني يشرح السبب بالمصطلح البسيط
+مشهد 3: يوري الحل على لمبة وقاطع حقيقيين
+الخاتمة: «عندك سؤال؟ ابعتيه لنا»`,
+    caption: `اسألي الفني 🔧
+سؤالك ممكن يبقى حلقة الأسبوع الجاي. واتساب: ${PHONE}`,
+    notes: `نبدأ بأسئلة شائعة: اللمبة بتبرق، الفيشة بتسخن، القاطع بيفصل.
+أي رد فيه أمان لازم الفني يراجعه، ولازم نخفي اسم العميلة ورقمها.`
+  },
+  v6: {
+    concept: `قايمة عملية: إيه اللي لازم يتحسب في كهرباء الشقة قبل التشطيب. فيديو يتحفظ ويتبعت للمقاول.`,
+    script: `الهوك:
+«قبل ما تشطبي شقتك، شوفي الفيديو ده»
+
+مشهد 1: مخطط شقة على ورقة
+مشهد 2: نقاط الإنارة لكل أوضة
+مشهد 3: الأفياش والمفاتيح (الأماكن والعدد)
+مشهد 4: سلك مناسب للأحمال (الفني يحدد حسب التطبيق)
+الخاتمة: «احفظيه وابعتيه للمقاول»`,
+    caption: `قايمة كهرباء الشقة قبل التشطيب ✅
+احفظيها وابعتيها للمقاول. واتساب: ${PHONE}`,
+    notes: `أي رقم أو مقاس سلك بيتكتب على الفيديو يتراجع مع مهندس كهرباء.
+ممكن نحوّله كاروسيل بوست رقم 10.`
+  },
+  v7: {
+    concept: `5 غلطات شائعة في كهرباء الشقة الجديدة والفني بيصلحها واحدة واحدة.`,
+    script: `الهوك:
+«اللي بيشطب شقته لازم يشوف الفيديو ده»
+
+غلطة 1 → الحل
+غلطة 2 → الحل
+غلطة 3 → الحل
+غلطة 4 → الحل
+غلطة 5 → الحل
+الخاتمة: «احفظيه قبل ما تبدأي»`,
+    caption: `5 غلطات في كهرباء الشقة ⚠️
+احفظي الفيديو قبل التشطيب. واتساب: ${PHONE}`,
+    notes: `الغلطات الخمسة والحلول يتفق عليها مع الفني أو مهندس كهرباء قبل التصوير، وما نكتبش رقم أو معلومة أمان من غير مراجعة.`
+  },
+  v8: {
+    concept: `نفس الوش تحت 3 درجات إضاءة (أبيض وأصفر ووورم) والفرق في الوش والأكل والملابس.
+فكرة جديدة وبتتفرج لحد آخرها.`,
+    script: `الهوك:
+«الإضاءة اللي بتخليكي تحسّي إنك تعبانة ممكن تكون غلط في اللمبة»
+
+مشهد 1: الوش تحت أبيض بارد
+مشهد 2: نفس الوش تحت أصفر دافي
+مشهد 3: تحت وورم متوازن
+مشهد 4: طبق أكل بنفس الإضاءات الثلاثة
+الخاتمة: «اختاري حسب الأوضة»`,
+    caption: `نفس الوش... 3 إضاءات 👀
+أنهي أحلى؟ اكتبيلنا في الكومنتات.`,
+    notes: `نفس زاوية الكاميرا ونفس الشخص.
+نثبت إعدادات الكاميرا (balance اللون) عشان الفرق يبان طبيعي.`
+  },
+  v9: {
+    concept: `سكيت كوميدي: عميلة بتطلب بشكل غير تقني والفني بيترجم لها.
+الفكرة قابلة للتكرار مع طلبات مختلفة.`,
+    script: `مشهد 1
+العميلة: «عاوزة نور مش أصفر ولا أبيض، ومش بعيد عن اللي عند حماتي»
+الفني (بصوت جانبي): «يعني وورم»
+
+مشهد 2
+العميلة: «والنجفة تبقى كبيرة بس مش كبيرة»
+الفني: «مقاس متوسط على سقف 3 متر»
+
+مشهد 3
+الفني يقدّم لها الاختيار المناسب
+العميلة: «ده هو اللي كنت عاوزاه!»`,
+    caption: `ترجمة طلبات العملاء 😂
+قوليلنا طلبك بطريقتك ونترجمه لنور.`,
+    notes: `ممثلين من فريق المحل، والكوميديا خفيفة.
+ما نسخرش من العميلة، الفكرة إننا بنفهمها.`
+  },
+  v10: {
+    concept: `سلسلة أسبوعية: نجفة الأسبوع (أو منتج الأسبوع) بعرض محدد، من المحل نفسه.`,
+    script: `الهوك:
+«النجفة دي بس الأسبوع ده»
+
+مشهد 1: النجفة شغالة
+مشهد 2: مقاسها وخاماتها
+مشهد 3: السعر والعرض
+الخاتمة: «الأسبوع ده بس، والتوصيل لكل مصر»`,
+    caption: `نجفة الأسبوع ✨
+${SITE}
+واتساب: ${PHONE}`,
+    notes: `نحدد العرض والسعر مع العميل قبل كل حلقة.
+نفس القالب كل أسبوع عشان يتعرف عليه الجمهور.`
+  },
+
+  /* ---------- POSTS ---------- */
+  p1: {
+    brief: `صورة واجهة المحل بالليل (اللوحة مضيّة) أو من النهار مع اللوجو، الخلفية سودا وعنوان واضح.
+تصميم هادي بألوان اللوجو.`,
+    copy: `متجر البرج
+كل ما يخص الكهرباء والإنارة
+الإسكندرية · توصيل لكل مصر`,
+    caption: `متجر البرج، كل ما يخص الكهرباء والإنارة ⚡
+محلنا في الإسكندرية وبنوصّل لكل محافظات مصر.
+واتساب: ${PHONE}
+${SITE}`,
+    notes: `نحتاج عنوان المحل بالتفصيل وساعات الشغل قبل النشر.
+الصورة الحقيقية للواجهة أقوى من أي تصميم.`
+  },
+  p2: {
+    brief: `بوستر العرض: المنتج في المنتصف، السعر قبل وبعد، ومدة العرض واضحة.
+الأزرق خلفية والبرتقالي للسعر.`,
+    copy: `[اسم المنتج]
+[السعر قبل] ← [السعر بعد]
+العرض ساري لحد [التاريخ]`,
+    caption: `عرض الشهر 🔥
+[المنتج] بـ [السعر] بس لحد [التاريخ].
+اطلبي من الموقع أو واتساب: ${PHONE}`,
+    notes: `الخانات اللي بين أقواس بتتملي لما نعرف العروض الفعلية.
+نتأكد إن المنتج متوفر بكمية تكفي قبل ما ننزل العرض.`
+  },
+  p3: {
+    brief: `نجفة مع علبة لمبات، صورة واحدة وعلامة «باندل» وسعر موحد.`,
+    copy: `باندل: [نجفة] + [لمبات]
+بـ [السعر] بدل [السعر]`,
+    caption: `الباندل اللي هيوفر عليكي 💡
+[نجفة] + [لمبات] بسعر واحد.
+واتساب: ${PHONE}`,
+    notes: `نحدد الباندل ونتأكد من هامش الربح قبل التصميم.`
+  },
+  p4: {
+    brief: `بوست بسيط بكود الخصم بالخط الكبير وزر «اطلبي من الموقع».
+بخلفية سودا وكود برتقالي.`,
+    copy: `كود خصم الموقع
+[الكود]
+خصم [النسبة] على أول طلب`,
+    caption: `خصم خاص على الموقع 🎁
+استخدمي الكود [الكود] عند الدفع.
+${SITE}`,
+    notes: `الكود لازم يتعمل في Shopify (Discounts) قبل النشر ونجرّبه بنفسنا.`
+  },
+  p5: {
+    brief: `نجفة واحدة بتصوير حقيقي (مضيّة)، اسمها ومقاسها وسعرها.
+الخلفية سودا والنجفة هي البطلة.`,
+    copy: `[اسم النجفة]
+المقاس: [..]
+السعر: [..]`,
+    caption: `[اسم النجفة] ✨
+اطلبيها من الموقع: ${SITE}
+واتساب: ${PHONE}`,
+    notes: `صورة حقيقية من المحل، مش صورة مولّدة.
+نحتاج الاسم والمقاس والسعر من العميل.`
+  },
+  p6: {
+    brief: `قطع سبوت ومغناطيسي مضيّة على سقف أسود، صورة قريبة، واسم القطعة والسعر.`,
+    copy: `سبوتات وإضاءة مغناطيسية
+ابدأي من [السعر]`,
+    caption: `إضاءة عصرية للأوضة 🔦
+سبوت ومغناطيسي متوفرين. واتساب: ${PHONE}`,
+    notes: `نحتاج السعر بداية ومقاسات متاحة.`
+  },
+  p7: {
+    brief: `صورتين جنب بعض: سلك أصلي وسلك مقلد (بدون ذكر ماركة منافسة)، وعنوان «أصلي ولا مقلد؟».`,
+    copy: `أصلي ولا مقلد؟
+اللي جوه حيطتك مش مكان توفير`,
+    caption: `الأصلي ولا المقلد؟ ⚡
+اسألي قبل ما تشتري، وخدي ضمان حقيقي.
+واتساب: ${PHONE}`,
+    notes: `الفني يراجع المعلومات. نعرض فقط اللي ممكن نثبته.`
+  },
+  p8: {
+    brief: `بوست ثقة: 3 أيقونات (شحن لكل المحافظات، دفع عند الاستلام، ضمان واستبدال).`,
+    copy: `توصيل لكل محافظات مصر
+دفع عند الاستلام
+[ضمان/استبدال]`,
+    caption: `بنوصّل لحد باب بيتك 📦
+شحن لكل المحافظات والدفع عند الاستلام.
+${SITE}`,
+    notes: `لازم نتأكد من مصاريف الشحن ومدته وسياسة الاستبدال قبل النشر، ونكتبهم في الموقع الأول.`
+  },
+  p9: {
+    brief: `رأي عميلة: سكرين واتساب أو تقييم مكتوب مع صورة التركيب (بعد إذنها).`,
+    copy: `[كلام العميلة]
+[الاسم الأول + المحافظة]`,
+    caption: `كلامكم هو الأهم 💬
+شكراً على ثقتكم.`,
+    notes: `نحتاج أول عملاء حقيقيين. نخفي الرقم والاسم الكامل.`
+  },
+  p10: {
+    brief: `كاروسيل 6 شرايح: عنوان، وبعدين نقطة في كل شريحة (نقاط الإنارة، الأفياش، المفاتيح، الأحمال، السلك، مراجعة الفني).
+خلفية سودا وشريحة النهاية بالواتساب.`,
+    copy: `قايمة كهرباء الشقة قبل التشطيب
+1) نقاط الإنارة
+2) الأفياش
+3) المفاتيح
+4) الأحمال
+5) السلك المناسب
+6) راجعي مع الفني`,
+    caption: `احفظي القايمة وابعتيها للمقاول ✅
+اسألي على أي نقطة: ${PHONE}`,
+    notes: `النقاط التفصيلية يراجعها مهندس كهرباء قبل النشر.`
+  },
+
+  /* ---------- WEBSITE ---------- */
+  w1: {
+    spec: `من شكل الصفحة الرئيسية الحالي على الموقع، احتياجنا من الأغطية (الكفرات):`,
+    brief: `19 صورة أساسية:
+1) بانر رئيسي (Hero): 1
+2) أغطية الأقسام (14 مربع): 14
+3) بانر «جودة تثق فيها»: 1
+4) بانر العرض: 1
+5) غلاف صفحة «من نحن»: 1
+6) صورة المعاينة على السوشيال: 1
+
+ومعاهم:
+• لوجو بنسخة أفقية وفافيكون
+• 3 صور على الأقل لكل منتج
+• نصوص صفحات الشحن والإرجاع والضمان`,
+    copy: `الأرقام دي من هيكل الصفحة الرئيسية كما ظهر في الموقع (المراجعة بتاريخ 8 ديسمبر 2026). لو الموقع اتغير، العدد بيتعدل.`,
+    notes: `ممكن نبدأ بالـ19 وبعدها نضيف نسخة موبايل للبانر الرئيسي لو القالب بيحتاجها.`
+  },
+  w2: {
+    spec: `الصفحة الرئيسية، أعلى الصفحة. الموقع بيطلب صورة بعرض 3840 بيكسل، والارتفاع نتأكد منه من محرر القالب قبل التصميم.`,
+    brief: `نجفة أو سبوتات مضيّة على خلفية داكنة، اللوجو في الزاوية، والنص بالأزرق والبرتقالي على الصورة.
+الزر الحالي «Explore Products».`,
+    copy: `الحالي: LIGHTING THAT DEFINES YOUR SPACE
+
+مقترح عربي:
+إضاءة تصنع شكل بيتك
+كل ما يخص الكهرباء والإنارة · توصيل لكل محافظات مصر
+[تسوّقي دلوقتي]`,
+    notes: `البانر الحالي بالإنجليزي. لو الموقع بلغتين، نعمل نسختين.`
+  },
+  w3: {
+    spec: `قسم «Explore Our Collections»: 14 مربع بعرض 3840 بيكسل. المقاس النهائي من القالب، وكلها بنفس الحجم.`,
+    brief: `صورة حقيقية لكل قسم من المحل (أو لمنتج مضيّ) بخلفية داكنة موحدة، وعنوان القسم على الصورة بالخط نفسه.
+نستبدل أي صور أسماء ملفاتها «ChatGPT_Image».`,
+    copy: `الأربعة براندات:
+KION · ELIOS · FORA · I LOCK
+
+الـ10 أقسام:
+LED Profile & Power Supplies · Spot Lights · Spotlight Bulbs · Cables · LED Panel · Chandeliers · LED Flood Lights · LED Bulbs · Magnetic Lighting System · Wall Lights (Indoor & Outdoor)`,
+    notes: `ده أكبر عدد من الأغطية (14 صورة). نبدأ بالأقسام الأهم: النجف والسبوتات والأسلاك.`
+  },
+  w4: {
+    spec: `بانر في وسط الصفحة بعنوان «Quality You Can Trust» (موجود حالياً بنص إنجليزي وزر Explore Products). نفس العرض 3840 بيكسل.`,
+    brief: `خلفية داكنة وأيقونات التوصيل والدفع عند الاستلام والأصلي، بألوان اللوجو.`,
+    copy: `منتجات أصلية · توصيل لكل المحافظات · دفع عند الاستلام
+[ضمان/استبدال، لو مؤكد]`,
+    notes: `لا نكتب «ضمان» إلا لو حقيقي ومحدد المدة.`
+  },
+  w5: {
+    spec: `صفحة «من نحن» (لا يوجد لها رابط حالياً في الموقع).`,
+    brief: `غلاف بصورة واجهة المحل، وتحتها فقرة قصيرة وعنوان وساعات الشغل.`,
+    copy: `متجر البرج للكهرباء والإنارة
+محلنا في الإسكندرية، ونوصّل لكل محافظات مصر.
+[سنة التأسيس] · [عنوان المحل] · [ساعات الشغل]`,
+    notes: `ده أقوى دليل ثقة. نحتاج العنوان وسنة التأسيس من العميل.`
+  },
+  w6: {
+    spec: `بانر العرض الحالي، بعد الأقسام في الصفحة الرئيسية. نفس العرض 3840 بيكسل.`,
+    brief: `نفس تصميم بوست العرض بحجم عريض.`,
+    copy: `[عرض الشهر] · [النسبة] · لحد [التاريخ]`,
+    notes: `يتحدّث مع كل عرض جديد.`
+  },
+  w7: {
+    spec: `صورة المعاينة (og:image) اللي بتظهر لما الموقع يتبعت على واتساب وفيسبوك، بمقاس 1600×837 بيكسل زي ما هو في الموقع.`,
+    brief: `اللوجو في المنتصف على خلفية سودا مع اسم المتجر وسطر «كهرباء وإنارة · توصيل لكل مصر».`,
+    copy: `متجر البرج · كهرباء وإنارة
+Elborg Store · Electrical Solutions & Lighting`,
+    notes: `صغيرة لكنها أول حاجة الناس بتشوفها لما الرابط يتشارك.`
+  },
+  w8: {
+    spec: `كل صور المنتجات: مربع 1:1 بحجم كبير (مثلاً 2048×2048)، والموقع بيعرضها بأحجام صغيرة كمان.`,
+    brief: `خلفية ثابتة، إضاءة نظيفة، 3 زوايا لكل منتج وصورة وهو شغال لو ينفع.`,
+    copy: `اسم المنتج · المقاس · الخامة · الضمان`,
+    notes: `نفس الأسلوب لكل المنتجات عشان الموقع يبان محترف.`
+  },
+  w9: {
+    spec: `صفحات الشحن والإرجاع والضمان والخصوصية (موجودة كروابط في الفوتر، ومحتواها لسه ما اتراجعش).`,
+    brief: `صفحات نصية واضحة بعناوين وفقرات قصيرة.`,
+    copy: `الشحن: مصاريف كل محافظة ومدة التوصيل
+الإرجاع: المدة والشروط
+الضمان: المدة وما يشمله`,
+    notes: `نحتاج السياسات الفعلية من العميل، ولا نخترع شروط.`
+  },
+  w10: {
+    spec: `اللوجو في الهيدر والفافيكون. الهيدر الحالي بيطلب لوجو بارتفاع صغير (حوالي 32 بيكسل).`,
+    brief: `نسخة أفقية (الأيقونة + اسم المتجر) بخلفية شفافة، ونسخة أيقونة بس للفافيكون.`,
+    copy: `—`,
+    notes: `نحتاج ملف اللوجو الأصلي بجودة عالية (SVG أو PNG كبير).`
+  }
+};
+
+var chipsEl = document.getElementById("chips");
+var viewEl = document.getElementById("view");
+var BTN = { videos: document.getElementById("btnVideos"), posts: document.getElementById("btnPosts"), web: document.getElementById("btnWeb") };
+var SECS = ["videos", "posts", "web"];
+var section = "videos";
+var current = 0;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function buildChips() {
+  chipsEl.textContent = "";
+  DATA[section].forEach(function (it, i) {
+    var b = el("button", "chip");
+    b.type = "button";
+    b.id = "chip-" + it.id;
+    b.setAttribute("role", "tab");
+    b.appendChild(el("span", "n", String(i + 1)));
+    b.appendChild(el("span", "", it.short));
+    b.addEventListener("click", function () { select(section, i, true); });
+    chipsEl.appendChild(b);
+  });
+}
+
+function field(def, value) {
+  var f = el("div", "field");
+  var top = el("div", "field-top");
+  top.appendChild(el("h3", "", def[1]));
+  var c = el("button", "copy", "نسخ");
+  c.type = "button";
+  c.addEventListener("click", function () {
+    try {
+      navigator.clipboard.writeText(value).then(function () { c.textContent = "اتنسخ ✓"; setTimeout(function () { c.textContent = "نسخ"; }, 1500); }, function () { c.textContent = "حدد وانسخ يدوي"; });
+    } catch (e) { c.textContent = "حدد وانسخ يدوي"; }
+  });
+  top.appendChild(c);
+  f.appendChild(top);
+  f.appendChild(el("p", "text", value));
+  return f;
+}
+
+function render() {
+  var list = DATA[section], it = list[current], vals = VALUES[it.id] || {};
+  viewEl.textContent = "";
+  var card = el("article", "card");
+  var head = el("div", "card-head");
+  var tg = el("div", "tags");
+  tg.appendChild(el("span", "tag", it.tag));
+  if (it.kind) tg.appendChild(el("span", "tag kind", it.kind));
+  head.appendChild(tg);
+  head.appendChild(el("h2", "", it.title));
+  card.appendChild(head);
+  var fs = el("div", "fields");
+  it.fields.forEach(function (def) {
+    var v = vals[def[0]];
+    if (v) fs.appendChild(field(def, v));
+  });
+  card.appendChild(fs);
+  viewEl.appendChild(card);
+
+  var pager = el("div", "pager");
+  var next = el("button", "", "التالي ←");
+  var prev = el("button", "", "→ السابق");
+  next.type = "button"; prev.type = "button";
+  prev.disabled = current === 0;
+  next.disabled = current === list.length - 1;
+  prev.addEventListener("click", function () { select(section, current - 1, true); });
+  next.addEventListener("click", function () { select(section, current + 1, true); });
+  pager.appendChild(prev);
+  pager.appendChild(next);
+  viewEl.appendChild(pager);
+}
+
+function select(sec, i, scrollUp) {
+  if (sec !== section) { section = sec; buildChips(); }
+  var list = DATA[section];
+  current = Math.max(0, Math.min(list.length - 1, i));
+  SECS.forEach(function (s) { BTN[s].setAttribute("aria-pressed", s === section ? "true" : "false"); });
+  list.forEach(function (it, k) {
+    var b = document.getElementById("chip-" + it.id);
+    b.setAttribute("aria-selected", k === current ? "true" : "false");
+    if (k === current) { try { b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+  });
+  render();
+  try { history.replaceState(null, "", "#" + list[current].id); } catch (e) {}
+  if (scrollUp) { try { window.scrollTo({ top: 0 }); } catch (e) {} }
+}
+
+function fromHash() {
+  var h = (location.hash || "").replace("#", "");
+  for (var s = 0; s < SECS.length; s++) {
+    for (var i = 0; i < DATA[SECS[s]].length; i++) if (DATA[SECS[s]][i].id === h) return [SECS[s], i];
+  }
+  return ["videos", 0];
+}
+
+SECS.forEach(function (s) { BTN[s].addEventListener("click", function () { select(s, 0, false); }); });
+window.addEventListener("hashchange", function () { var p = fromHash(); select(p[0], p[1], false); });
+
+buildChips();
+var start = fromHash();
+if (start[0] !== section) { section = start[0]; buildChips(); }
+select(start[0], start[1], false);
+</script>
+</body>
+</html>
