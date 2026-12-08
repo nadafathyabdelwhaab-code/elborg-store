@@ -48,6 +48,53 @@ h1 .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.2em; d
 .goal-box .phase { color: var(--blue-soft); font-weight: 700; }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; direction: ltr; }
 .tag.kind { background: transparent; color: #fff; border: 1px solid #fff; }
+
+/* Plan page */
+.plan { display: flex; flex-direction: column; gap: 34px; }
+.plan h2.sec { margin: 0 0 14px; font-size: 22px; line-height: 1.5; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.plan h2.sec .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.16em; color: var(--orange); font-size: 15px; direction: ltr; }
+.hero-plan { border: 1px solid var(--blue); border-right: 6px solid var(--orange); border-radius: 6px; background: var(--blue); padding: 30px; }
+.hero-plan .kicker { direction: ltr; display: inline-block; background: var(--orange); color: #111; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 0 14px; border-radius: 999px; }
+.hero-plan h2 { margin: 14px 0 10px; font-size: clamp(24px, 5.4vw, 34px); line-height: 1.45; }
+.hero-plan p { margin: 0; max-width: 62ch; }
+.steps { display: grid; gap: 14px; }
+.step { border: 1px solid var(--line); border-radius: 6px; background: #101218; padding: 22px 24px; }
+.step .num { direction: ltr; font-family: var(--display); color: var(--orange); letter-spacing: 0.12em; font-size: 14px; }
+.step h3 { margin: 2px 0 10px; font-size: 20px; }
+.step dl { margin: 0; display: grid; gap: 6px; }
+.step dt { color: var(--blue-soft); font-weight: 700; font-size: 15px; }
+.step dd { margin: 0 0 6px; }
+.note { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+.pillars { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pillar { border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 6px; background: #101218; padding: 18px 20px; }
+.pillar b { display: block; margin-bottom: 4px; color: var(--fg); }
+.pillar span { color: var(--muted); font-size: 15px; }
+.weeks { display: grid; gap: 14px; }
+.week { border: 1px solid var(--line); border-radius: 6px; background: #101218; overflow: hidden; }
+.week-head { padding: 12px 22px; background: #181b24; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.week-head b { color: var(--orange); }
+.week ul { list-style: none; margin: 0; padding: 8px 22px 14px; }
+.week li { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
+.week li:last-child { border-bottom: 0; }
+.week .d { flex: 0 0 64px; color: var(--muted); font-size: 14px; }
+.week a { color: var(--fg); text-decoration: none; }
+.week .ty { color: var(--muted); font-size: 13px; margin-inline-end: 6px; }
+.week a:hover { color: var(--orange); }
+.week .k { margin-inline-start: auto; font-size: 12px; direction: ltr; border: 1px solid var(--blue-soft); border-radius: 999px; padding: 0 10px; color: var(--blue-soft); white-space: nowrap; }
+.two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.sum { border: 1px solid var(--line); border-radius: 6px; background: #101218; padding: 18px 22px; }
+.sum h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); font-size: 17px; direction: ltr; }
+.sum ol, .sum ul { margin: 0; padding-inline-start: 22px; }
+.sum li { margin-bottom: 2px; }
+.sum a { color: var(--fg); text-decoration: none; }
+.sum a:hover { color: var(--orange); }
+.init { display: grid; gap: 12px; }
+.init-item { border: 1px solid var(--line); border-right: 4px solid var(--orange); border-radius: 6px; background: #101218; padding: 18px 22px; }
+.init-item b { display: block; font-size: 18px; margin-bottom: 4px; }
+.init-item p { margin: 0 0 6px; }
+.init-item .need { color: var(--blue-soft); font-size: 15px; }
+.needs { margin: 0; padding-inline-start: 22px; }
+.needs li { margin-bottom: 4px; }
 .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 .bar-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
 .switch, .chips, .field-top { direction: ltr; }
@@ -87,6 +134,7 @@ main { max-width: 880px; margin: 0 auto; padding: 44px 24px 90px; }
 .pager button:hover { background: var(--blue); border-color: var(--blue); }
 .pager button[disabled] { opacity: 0.3; cursor: default; background: var(--bg); }
 
+[hidden] { display: none !important; }
 footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); letter-spacing: 0.06em; }
 footer span { direction: ltr; display: inline-block; color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -107,28 +155,11 @@ footer span { direction: ltr; display: inline-block; color: var(--fg); }
   </div>
 </header>
 
-<section class="goal" aria-label="Strategy">
-  <div class="goal-box">
-    <h2>أول 30 يوم: <span class="en">AWARENESS</span></h2>
-    <p>الهدف في الشهر الأول مش البيع، الهدف إننا نعرّف الناس بمتجر البرج في مصر كلها ونكبّر الصفحة: متابعين، لايكات، حفظ ومشاركات. لما الصفحة تبقى مليانة ناس وتفاعل، الموقع يبقى شكله موثوق وساعتها نبدأ نبيع عليه.</p>
-    <p>عشان كده كل المحتوى هنا بيمشي في 4 اتجاهات بس:</p>
-    <ul>
-      <li><b>نصايح:</b> حاجات بسيطة الناس تحفظها وتبعتها لبعض.</li>
-      <li><b>مقارنات وفروقات:</b> أبيض ولا أصفر، أصلي ولا مقلد، قبل وبعد.</li>
-      <li><b>حل مشاكل:</b> اللمبة بتبرق، الفيشة بتسخن، غلطات الشقة الجديدة.</li>
-      <li><b>عروض خفيفة:</b> عروض وباندلات من غير ضغط بيع.</li>
-    </ul>
-    <p><span class="phase">أول 15 يوم (فيديوهات 1 لـ5):</span> مقارنة ونصيحة وحل مشكلة: الأبيض والأصفر، مقاس النجفة، الأصلي والمقلد، قبل وبعد، واسأل الفني. والبوستات 1 و5 و7 و10.<br>
-    <span class="phase">من 16 لـ30 يوم (فيديوهات 6 لـ10):</span> قايمة الشقة، 5 غلطات، نفس الوش 3 إضاءات، السكيت الكوميدي، ونجفة الأسبوع. والبوستات 2 و3 و4 و6 و8 و9.</p>
-    <p>الدعوة في الكابشن (CTA) خلال الشهر الأول بتتنوع حسب البوست (متابعة، حفظ، مشاركة، أو سؤال في الكومنتات)، ومش لازم تتكرر في كل كابشن. رقم الواتساب ورابط الموقع موجودين بشكل ثانوي. التصنيف على كل عنصر (نصيحة، مقارنة، حل مشكلة، عرض…) بيبيّن دوره في الخطة.</p>
-    <p>المؤشرات اللي بنتابعها: الوصول، الحفظ، المشاركة، ومتابعين جدد. الأرقام المستهدفة نحددها مع العميل بعد أول أسبوعين.</p>
-  </div>
-</section>
-
 <div class="bar">
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
-      <button id="btnVideos" type="button" aria-pressed="true">Videos · 10</button>
+      <button id="btnPlan" type="button" aria-pressed="true">Plan · 30 Days</button>
+      <button id="btnVideos" type="button" aria-pressed="false">Videos · 10</button>
       <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
       <button id="btnWeb" type="button" aria-pressed="false">Website · 10</button>
     </div>
@@ -164,6 +195,7 @@ var WEB_FIELDS = [
 ];
 
 var DATA = {
+  plan: [ { id: "plan", short: "Plan", title: "30 Days Plan", tag: "Plan", fields: [] } ],
   videos: [
     { id: "v1", kind: "Comparison", short: "Warm vs Cool", title: "Warm vs Cool Light", tag: "Reel 1", fields: VIDEO_FIELDS },
     { id: "v2", kind: "Tip", short: "Chandelier Size", title: "Chandelier Size", tag: "Reel 2", fields: VIDEO_FIELDS },
@@ -565,9 +597,9 @@ Elborg Store · Electrical Solutions & Lighting`,
 
 var chipsEl = document.getElementById("chips");
 var viewEl = document.getElementById("view");
-var BTN = { videos: document.getElementById("btnVideos"), posts: document.getElementById("btnPosts"), web: document.getElementById("btnWeb") };
-var SECS = ["videos", "posts", "web"];
-var section = "videos";
+var BTN = { plan: document.getElementById("btnPlan"), videos: document.getElementById("btnVideos"), posts: document.getElementById("btnPosts"), web: document.getElementById("btnWeb") };
+var SECS = ["plan", "videos", "posts", "web"];
+var section = "plan";
 var current = 0;
 
 function el(tag, cls, text) {
@@ -579,6 +611,8 @@ function el(tag, cls, text) {
 
 function buildChips() {
   chipsEl.textContent = "";
+  chipsEl.hidden = section === "plan";
+  if (section === "plan") return;
   DATA[section].forEach(function (it, i) {
     var b = el("button", "chip");
     b.type = "button";
@@ -608,7 +642,133 @@ function field(def, value) {
   return f;
 }
 
+
+function lbl(id) {
+  var all = DATA.videos.concat(DATA.posts), n = null;
+  for (var i = 0; i < all.length; i++) if (all[i].id === id) n = all[i];
+  return n;
+}
+function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+function secHead(ar, en) { var h = mk("h2", "sec", ar + ' <span class="en">' + en + '</span>'); return h; }
+function listLinks(ids, ordered) {
+  var l = document.createElement(ordered ? "ol" : "ul");
+  ids.forEach(function (id) {
+    var it = lbl(id), li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + id; a.textContent = it.title; li.appendChild(a);
+    if (it.kind) { var k = document.createElement("span"); k.style.cssText = "color:var(--muted);font-size:13px;direction:ltr;display:inline-block;margin-inline-start:8px"; k.textContent = "· " + it.kind; li.appendChild(k); }
+    l.appendChild(li);
+  });
+  return l;
+}
+
+function renderPlan() {
+  var box = mk("div", "plan");
+
+  var hero = mk("div", "hero-plan",
+    '<span class="kicker">Month 1 · Awareness</span>' +
+    '<h2>أول 30 يوم: نعرّف مصر كلها بمتجر البرج ونبني صفحة موثوقة</h2>' +
+    '<p>في الشهر الأول مش هنبيع. هنقدّم محتوى مفيد الناس تحفظه وتبعته لبعض: نصايح، مقارنات، حل مشاكل وعروض خفيفة. لما الصفحة تكبر وتتملي ناس وتفاعل، الموقع يبقى مكان موثوق نبدأ نبيع منه.</p>');
+  box.appendChild(hero);
+
+  // journey
+  var j = mk("section"); j.appendChild(secHead("إحنا رايحين فين", "The Journey"));
+  var steps = mk("div", "steps");
+  [
+    ["01 · الشهر الأول", "يعرفونا", [["نبدأ من", "ناس في كل محافظات مصر ما تعرفش المتجر."], ["نعمل", "محتوى مفيد بيتحفظ ويتشارك: نصايح ومقارنات وحل مشاكل."], ["نوصل لـ", "متابعين، حفظ ومشاركات، وصفحة شكلها كبير وفيها حياة."], ["بعدها نطلب", "إنهم يتابعونا ويبعتولنا أسئلتهم."]]],
+    ["02 · بعد كده", "يثقوا فينا", [["نبدأ من", "متابعين بيتفرجوا ومستنيين."], ["نعمل", "إثبات حقيقي: تغليف الطلبات، تركيب عند عملاء، تقييمات وضمان واضح."], ["نوصل لـ", "رسايل واتساب وزيارات للموقع."], ["بعدها نطلب", "أول طلب من الموقع."]]],
+    ["03 · بعدها", "يشتروا", [["نبدأ من", "جمهور واثق وتقييمات حقيقية."], ["نعمل", "عروض وإعلانات، وإعادة استهداف لزوار الموقع."], ["نوصل لـ", "طلبات من الموقع لكل المحافظات."], ["بعدها نطلب", "الشراء ثم تقييم المنتج."]]]
+  ].forEach(function (st) {
+    var d = mk("div", "step");
+    d.appendChild(mk("div", "num", st[0]));
+    d.appendChild(mk("h3", "", st[1]));
+    var dl = document.createElement("dl");
+    st[2].forEach(function (r) { dl.appendChild(mk("dt", "", r[0])); dl.appendChild(mk("dd", "", r[1])); });
+    d.appendChild(dl); steps.appendChild(d);
+  });
+  j.appendChild(steps);
+  j.appendChild(mk("p", "note", "الشهر الأول هو اللي بنشتغل عليه دلوقتي بالتفصيل. الشهر التاني وبعده توجه مقترح هنثبته بعد ما نشوف أرقام أول 30 يوم."));
+  box.appendChild(j);
+
+  // pillars
+  var p = mk("section"); p.appendChild(secHead("المحتوى بيمشي في 5 اتجاهات", "Content Pillars"));
+  var pg = mk("div", "pillars");
+  [
+    ["نصايح وحاجات تقنية", "نصيحة فنية بسيطة دايماً في الأسبوع، وراجعة من مهندس كهرباء."],
+    ["مقارنات وفروقات", "أبيض ولا أصفر، أصلي ولا مقلد، قبل وبعد."],
+    ["حل مشاكل", "اللمبة بتبرق، غلطات الشقة الجديدة، اسأل الفني."],
+    ["عروض", "عرض الشهر، باندل نجفة ولمبات، كود خصم للموقع، نجفة الأسبوع."],
+    ["ثقة وإثبات", "تغليف الطلبات، تركيب عند عملاء، تقييمات حقيقية."]
+  ].forEach(function (x) { var d = mk("div", "pillar", "<b>" + x[0] + "</b><span>" + x[1] + "</span>"); pg.appendChild(d); });
+  p.appendChild(pg); box.appendChild(p);
+
+  // weeks
+  var w = mk("section"); w.appendChild(secHead("جدول الشهر", "Month Calendar"));
+  var wk = mk("div", "weeks");
+  [
+    ["الأسبوع 1", "نعرّفهم بنا ونكسب ثقتهم", [["يوم 1", "v1"], ["يوم 2", "p1"], ["يوم 4", "v2"], ["يوم 5", "p7"], ["يوم 7", "v3"]]],
+    ["الأسبوع 2", "نصايح ومقارنات", [["يوم 9", "p10"], ["يوم 10", "v4"], ["يوم 12", "p5"], ["يوم 13", "v5"]]],
+    ["الأسبوع 3", "نفتح باب العروض بخفة", [["يوم 16", "v6"], ["يوم 17", "p2"], ["يوم 19", "v7"], ["يوم 20", "p6"], ["يوم 22", "v8"]]],
+    ["الأسبوع 4", "إثبات وتفاعل", [["يوم 23", "p3"], ["يوم 25", "v9"], ["يوم 26", "p8"], ["يوم 28", "v10"], ["يوم 29", "p4"], ["يوم 30", "p9"]]]
+  ].forEach(function (wv) {
+    var d = mk("div", "week");
+    d.appendChild(mk("div", "week-head", "<b>" + wv[0] + "</b><span>" + wv[1] + "</span>"));
+    var ul = document.createElement("ul");
+    wv[2].forEach(function (r) {
+      var it = lbl(r[1]), li = document.createElement("li");
+      li.appendChild(mk("span", "d", r[0]));
+      var a = document.createElement("a"); a.href = "#" + r[1];
+      a.innerHTML = '<span class="ty">' + (r[1][0] === "v" ? "ريل" : "بوست") + '</span> <bdi dir="ltr">' + it.title + "</bdi>";
+      li.appendChild(a);
+      li.appendChild(mk("span", "k", it.kind));
+      ul.appendChild(li);
+    });
+    d.appendChild(ul); wk.appendChild(d);
+  });
+  w.appendChild(wk);
+  w.appendChild(mk("p", "note", "10 ريلز و10 بوستات في 30 يوم، تقريباً ريل كل 3 أيام وبوست بينهم. التواريخ مقترحة ونظبطها مع تاريخ البداية الفعلي."));
+  box.appendChild(w);
+
+  // summary
+  var sm = mk("section"); sm.appendChild(secHead("ملخص كل اللي هنعمله", "At a Glance"));
+  var two = mk("div", "two");
+  var v = mk("div", "sum"); v.appendChild(mk("h3", "", "10 Videos"));
+  v.appendChild(listLinks(["v1","v2","v3","v4","v5","v6","v7","v8","v9","v10"], true));
+  var po = mk("div", "sum"); po.appendChild(mk("h3", "", "10 Posts"));
+  po.appendChild(listLinks(["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10"], true));
+  var wb = mk("div", "sum"); wb.appendChild(mk("h3", "", "Website · 19 Covers"));
+  wb.appendChild(mk("p", "", "بانر رئيسي، 14 مربع للأقسام، بانر «جودة تثق فيها»، بانر العرض، غلاف «من نحن»، وصورة المعاينة على السوشيال. معاهم لوجو بنسخة أفقية وفافيكون، وصور المنتجات الحقيقية ونصوص سياسات الشحن والإرجاع والضمان."));
+  var wa = document.createElement("a"); wa.href = "#w1"; wa.textContent = "تفاصيل الكفرات"; wa.style.color = "var(--blue-soft)"; wb.appendChild(wa);
+  two.appendChild(v); two.appendChild(po); two.appendChild(wb);
+  sm.appendChild(two); box.appendChild(sm);
+
+  // initiatives
+  var ini = mk("section"); ini.appendChild(secHead("حاجات إضافية بنشتغل عليها", "Extra Moves"));
+  var il = mk("div", "init");
+  [
+    ["التغليف: توصلك سليمة", "نصوّر ونشارك إزاي بنغلف النجف والمنتجات قبل الشحن، علشان العميل في أي محافظة يطمن إن طلبه هيوصل سليم. ستوريز أسبوعية وبوست الشحن والدفع (بوست 8)، وعندنا ريل جاهز في الاحتياطي لو حبينا نحوّله فيديو.", "محتاجين: خامات التغليف الفعلية وسياسة الاستبدال لو الكسر حصل."],
+    ["تركيب النجف في الإسكندرية", "نطلّع فني يركّب النجف عند العميل في الإسكندرية والأماكن القريبة، ونصوّر لحظة التشغيل وردة فعل العميل. ده محتوى قوي وبيثبت الشغل.", "محتاجين: موافقة العميل على الخدمة، المناطق، الأسعار، وفنيين."],
+    ["العروض", "نظام عروض بسيط: عرض الشهر، باندل نجفة ولمبات، كود خصم للموقع، ونجفة الأسبوع. عروض خفيفة في الشهر الأول من غير ضغط بيع.", "محتاجين: الأسعار وهامش الربح والمنتجات اللي هتدخل العروض."],
+    ["نصايح وحاجات تقنية دايماً", "سلسلة «اسأل الفني» أسبوعية، ونصيحة فنية في المحتوى بشكل دوري (اختيار اللمبة، مقاس النجفة، كشف الكابل الأصلي).", "محتاجين: مهندس كهرباء أو فني يراجع كل معلومة تخص الأمان قبل النشر."],
+    ["تقييمات العملاء", "نجمع أول تقييمات وصور من عملاء حقيقيين ونحطها على الصفحة والموقع، لأن الصفحة حالياً بدون تقييمات.", "محتاجين: إذن العملاء، وصور التركيب."]
+  ].forEach(function (x) { var d = mk("div", "init-item", "<b>" + x[0] + "</b><p>" + x[1] + "</p><div class='need'>" + x[2] + "</div>"); il.appendChild(d); });
+  ini.appendChild(il); box.appendChild(ini);
+
+  // metrics
+  var m = mk("section"); m.appendChild(secHead("بنقيس إيه", "Metrics"));
+  m.appendChild(mk("p", "", "الوصول، الحفظ، المشاركة، متابعين جدد، رسايل واتساب، وزيارات الموقع. الأرقام المستهدفة نحددها مع العميل بعد أول أسبوعين من النشر بناءً على النتائج الفعلية."));
+  box.appendChild(m);
+
+  // needs
+  var n = mk("section"); n.appendChild(secHead("محتاجين من العميل", "What We Need"));
+  var ul = document.createElement("ul"); ul.className = "needs";
+  ["الأسعار وهامش الربح لأهم 20 منتج.", "العروض الحالية ومدتها، وكود الخصم.", "سياسة الشحن (المصاريف والمدة لكل محافظة) والضمان والاستبدال.", "عنوان المحل وساعات الشغل ورقم تليفون.", "قرار خدمة التركيب: متاحة؟ في أي مناطق وبكام؟", "صور حقيقية للمنتجات واللوجو الأصلي بجودة عالية.", "دومين للموقع قبل ما نبدأ الإعلانات."].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  n.appendChild(ul); box.appendChild(n);
+
+  viewEl.appendChild(box);
+}
+
 function render() {
+  if (section === "plan") { viewEl.textContent = ""; renderPlan(); return; }
   var list = DATA[section], it = list[current], vals = VALUES[it.id] || {};
   viewEl.textContent = "";
   var card = el("article", "card");
@@ -647,6 +807,7 @@ function select(sec, i, scrollUp) {
   SECS.forEach(function (s) { BTN[s].setAttribute("aria-pressed", s === section ? "true" : "false"); });
   list.forEach(function (it, k) {
     var b = document.getElementById("chip-" + it.id);
+    if (!b) return;
     b.setAttribute("aria-selected", k === current ? "true" : "false");
     if (k === current) { try { b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
   });
@@ -660,7 +821,7 @@ function fromHash() {
   for (var s = 0; s < SECS.length; s++) {
     for (var i = 0; i < DATA[SECS[s]].length; i++) if (DATA[SECS[s]][i].id === h) return [SECS[s], i];
   }
-  return ["videos", 0];
+  return ["plan", 0];
 }
 
 SECS.forEach(function (s) { BTN[s].addEventListener("click", function () { select(s, 0, false); }); });
