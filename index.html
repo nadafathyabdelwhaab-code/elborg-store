@@ -159,7 +159,8 @@ footer span { direction: ltr; display: inline-block; color: var(--fg); }
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
       <button id="btnPlan" type="button" aria-pressed="true">Plan · 30 Days</button>
-      <button id="btnVideos" type="button" aria-pressed="false">Videos · 11</button>
+      <button id="btnToday" type="button" aria-pressed="false">Today · Dec 9</button>
+      <button id="btnVideos" type="button" aria-pressed="false">Videos · 10</button>
       <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
       <button id="btnWeb" type="button" aria-pressed="false">Website · 10</button>
     </div>
@@ -181,6 +182,13 @@ var VIDEO_FIELDS = [
   ["caption", "Caption", "text"],
   ["notes", "Production Notes", "text"]
 ];
+var TODAY_FIELDS = [
+  ["ref", "Reference", "link"],
+  ["concept", "Creative Concept", "text"],
+  ["script", "Script", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"]
+];
 var POST_FIELDS = [
   ["brief", "Design Brief", "text"],
   ["copy", "Creative Copy", "text"],
@@ -196,6 +204,12 @@ var WEB_FIELDS = [
 
 var DATA = {
   plan: [ { id: "plan", short: "Plan", title: "30 Days Plan", tag: "Plan", fields: [] } ],
+  today: [
+    { id: "t0", short: "Overview", title: "Today · Wed 9 Dec", tag: "Today", fields: [] },
+    { id: "t1", kind: "Product", short: "KION Click", title: "KION Switch Click", tag: "Today 1 · KION", fields: TODAY_FIELDS },
+    { id: "t2", short: "Video 2", title: "Video 2", tag: "Today 2", fields: TODAY_FIELDS },
+    { id: "t3", short: "Video 3", title: "Video 3", tag: "Today 3", fields: TODAY_FIELDS }
+  ],
   videos: [
     { id: "v1", kind: "Comparison", short: "Warm vs Cool", title: "Warm vs Cool Light", tag: "Reel 1", fields: VIDEO_FIELDS },
     { id: "v2", kind: "Tip", short: "Chandelier Size", title: "Chandelier Size", tag: "Reel 2", fields: VIDEO_FIELDS },
@@ -206,8 +220,7 @@ var DATA = {
     { id: "v7", kind: "Problem Solving", short: "5 Wiring Mistakes", title: "5 Wiring Mistakes", tag: "Reel 7", fields: VIDEO_FIELDS },
     { id: "v8", kind: "Comparison", short: "Same Face, 3 Lights", title: "Same Face, 3 Lights", tag: "Reel 8", fields: VIDEO_FIELDS },
     { id: "v9", kind: "Entertainment", short: "Client Translator", title: "Client Translator", tag: "Reel 9 · Skit", fields: VIDEO_FIELDS },
-    { id: "v10", kind: "Offer", short: "Chandelier of the Week", title: "Chandelier of the Week", tag: "Reel 10 · Weekly", fields: VIDEO_FIELDS },
-    { id: "v11", kind: "Product", short: "KION Click", title: "KION Switch Click", tag: "Reel 11 · KION", fields: VIDEO_FIELDS }
+    { id: "v10", kind: "Offer", short: "Chandelier of the Week", title: "Chandelier of the Week", tag: "Reel 10 · Weekly", fields: VIDEO_FIELDS }
   ],
   posts: [
     { id: "p1", kind: "Intro", short: "Meet The Store", title: "Meet Elborg Store", tag: "Post 1", fields: POST_FIELDS },
@@ -397,7 +410,9 @@ ${SITE}
 نفس القالب كل أسبوع عشان يتعرف عليه الجمهور.`
   },
 
-  v11: {
+
+  /* ---------- TODAY ---------- */
+  t1: {
     concept: `فيديو منتج لمفاتيح وبرايز KION: الحيطة متشطبة حلو، وبالمفتاح العادي الشكل مش لايق. تكة واحدة وبنفس الحيطة والكادر يبقى مفتاح KION، فالفرق يبان من أول ثانيتين.
 الصوت هو بطل الفيديو (صوت التكة)، والتفاصيل في اللمس والخامة والألوان (أبيض وأسود) والبريزة من نفس الشكل.`,
     script: `على الصوت واسمع التكة دي.
@@ -426,8 +441,11 @@ ${SITE}
 • الصوت: سجلي التكة بمايك قريب، والمزيكا هادية وتبدأ بعد التحويل.
 • المدة: من 20 لـ 25 ثانية، مقاس 9:16.
 • أمان: التركيب يعمله فني والكهربا مفصولة.
-• راجعي رقم الخط الساخن (15793) مع العميل قبل ما يتكتب على الفيديو.`
+• راجعي رقم الخط الساخن (15793) مع العميل قبل ما يتكتب على الفيديو.`,
+    ref: ``
   },
+  t2: {},
+  t3: {},
 
   /* ---------- POSTS ---------- */
   p1: {
@@ -630,8 +648,8 @@ Elborg Store · Electrical Solutions & Lighting`,
 
 var chipsEl = document.getElementById("chips");
 var viewEl = document.getElementById("view");
-var BTN = { plan: document.getElementById("btnPlan"), videos: document.getElementById("btnVideos"), posts: document.getElementById("btnPosts"), web: document.getElementById("btnWeb") };
-var SECS = ["plan", "videos", "posts", "web"];
+var BTN = { plan: document.getElementById("btnPlan"), today: document.getElementById("btnToday"), videos: document.getElementById("btnVideos"), posts: document.getElementById("btnPosts"), web: document.getElementById("btnWeb") };
+var SECS = ["plan", "today", "videos", "posts", "web"];
 var section = "plan";
 var current = 0;
 
@@ -671,7 +689,9 @@ function field(def, value) {
   });
   top.appendChild(c);
   f.appendChild(top);
-  f.appendChild(el("p", "text", value));
+  if (def[2] === "link" && /^https?:\/\//.test(value)) {
+    var p = el("p", "text"); var a = document.createElement("a"); a.href = value; a.target = "_blank"; a.rel = "noopener"; a.textContent = value; a.style.wordBreak = "break-all"; p.appendChild(a); f.appendChild(p);
+  } else { f.appendChild(el("p", "text", value)); }
   return f;
 }
 
@@ -741,7 +761,7 @@ function renderPlan() {
     ["الأسبوع 1", "نعرّفهم بنا ونكسب ثقتهم", [["يوم 1", "v1"], ["يوم 2", "p1"], ["يوم 4", "v2"], ["يوم 5", "p7"], ["يوم 7", "v3"]]],
     ["الأسبوع 2", "نصايح ومقارنات", [["يوم 9", "p10"], ["يوم 10", "v4"], ["يوم 12", "p5"], ["يوم 13", "v5"]]],
     ["الأسبوع 3", "نفتح باب العروض بخفة", [["يوم 16", "v6"], ["يوم 17", "p2"], ["يوم 19", "v7"], ["يوم 20", "p6"], ["يوم 22", "v8"]]],
-    ["الأسبوع 4", "إثبات وتفاعل", [["يوم 23", "p3"], ["يوم 24", "v11"], ["يوم 26", "v9"], ["يوم 27", "p8"], ["يوم 28", "v10"], ["يوم 29", "p4"], ["يوم 30", "p9"]]]
+    ["الأسبوع 4", "إثبات وتفاعل", [["يوم 23", "p3"], ["يوم 25", "v9"], ["يوم 26", "p8"], ["يوم 28", "v10"], ["يوم 29", "p4"], ["يوم 30", "p9"]]]
   ].forEach(function (wv) {
     var d = mk("div", "week");
     d.appendChild(mk("div", "week-head", "<b>" + wv[0] + "</b><span>" + wv[1] + "</span>"));
@@ -758,14 +778,14 @@ function renderPlan() {
     d.appendChild(ul); wk.appendChild(d);
   });
   w.appendChild(wk);
-  w.appendChild(mk("p", "note", "11 ريل و10 بوستات في 30 يوم، تقريباً ريل كل 3 أيام وبوست بينهم. التواريخ مقترحة ونظبطها مع تاريخ البداية الفعلي."));
+  w.appendChild(mk("p", "note", "10 ريلز و10 بوستات في 30 يوم، تقريباً ريل كل 3 أيام وبوست بينهم. التواريخ مقترحة ونظبطها مع تاريخ البداية الفعلي."));
   box.appendChild(w);
 
   // summary
   var sm = mk("section"); sm.appendChild(secHead("ملخص كل اللي هنعمله", "At a Glance"));
   var two = mk("div", "two");
-  var v = mk("div", "sum"); v.appendChild(mk("h3", "", "11 Videos"));
-  v.appendChild(listLinks(["v1","v2","v3","v4","v5","v6","v7","v8","v9","v10","v11"], true));
+  var v = mk("div", "sum"); v.appendChild(mk("h3", "", "10 Videos"));
+  v.appendChild(listLinks(["v1","v2","v3","v4","v5","v6","v7","v8","v9","v10"], true));
   var po = mk("div", "sum"); po.appendChild(mk("h3", "", "10 Posts"));
   po.appendChild(listLinks(["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10"], true));
   var wb = mk("div", "sum"); wb.appendChild(mk("h3", "", "Website · 19 Covers"));
@@ -800,8 +820,30 @@ function renderPlan() {
   viewEl.appendChild(box);
 }
 
+function renderToday() {
+  var box = mk("div", "plan");
+  box.appendChild(mk("div", "hero-plan",
+    '<span class="kicker">Today · Wed 9 Dec 2026</span>' +
+    '<h2>فيديوهات النهاردة: 3 ريلز</h2>' +
+    '<p>خطة اليوم لوحدها، منفصلة عن فيديوهات الـ30 يوم. كل فيديو ليه سكريبت وملاحظات إنتاج وكابشن وريفرنس.</p>'));
+  var sec = mk("section"); sec.appendChild(secHead("الفيديوهات", "Today's Videos"));
+  var l = mk("div", "init");
+  ["t1", "t2", "t3"].forEach(function (id, i) {
+    var it = null; DATA.today.forEach(function (x) { if (x.id === id) it = x; });
+    var vals = VALUES[id] || {};
+    var script = vals.script ? "السكريبت جاهز" : "في انتظار السكريبت";
+    var ref = vals.ref ? "الريفرنس موجود" : "الريفرنس لسه";
+    var d = mk("div", "init-item", "<b>" + (i + 1) + ". <bdi dir='ltr'>" + it.title + "</bdi></b><p>" + script + " · " + ref + "</p>");
+    var a = document.createElement("a"); a.href = "#" + id; a.textContent = "افتحي الفيديو"; a.style.color = "var(--blue-soft)"; d.appendChild(a);
+    l.appendChild(d);
+  });
+  sec.appendChild(l); box.appendChild(sec);
+  viewEl.appendChild(box);
+}
+
 function render() {
   if (section === "plan") { viewEl.textContent = ""; renderPlan(); return; }
+  if (section === "today" && DATA.today[current].id === "t0") { viewEl.textContent = ""; renderToday(); var pg0 = el("div", "pager"); var nx0 = el("button", "", "التالي ←"); nx0.type = "button"; nx0.addEventListener("click", function () { select("today", 1, true); }); pg0.appendChild(el("span")); pg0.appendChild(nx0); viewEl.appendChild(pg0); return; }
   var list = DATA[section], it = list[current], vals = VALUES[it.id] || {};
   viewEl.textContent = "";
   var card = el("article", "card");
@@ -817,6 +859,7 @@ function render() {
     var v = vals[def[0]];
     if (v) fs.appendChild(field(def, v));
   });
+  if (!fs.children.length) { var emp = el("div", "field"); emp.appendChild(el("p", "text", "السكريبت والريفرنس هيتضافوا هنا.")); fs.appendChild(emp); }
   card.appendChild(fs);
   viewEl.appendChild(card);
 
