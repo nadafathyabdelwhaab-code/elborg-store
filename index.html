@@ -159,7 +159,7 @@ footer span { direction: ltr; display: inline-block; color: var(--fg); }
   <div class="bar-inner">
     <div class="switch" role="group" aria-label="القسم">
       <button id="btnPlan" type="button" aria-pressed="true">Plan · 30 Days</button>
-      <button id="btnVideos" type="button" aria-pressed="false">Videos · 10</button>
+      <button id="btnVideos" type="button" aria-pressed="false">Videos · 11</button>
       <button id="btnPosts" type="button" aria-pressed="false">Posts · 10</button>
       <button id="btnWeb" type="button" aria-pressed="false">Website · 10</button>
     </div>
@@ -206,7 +206,8 @@ var DATA = {
     { id: "v7", kind: "Problem Solving", short: "5 Wiring Mistakes", title: "5 Wiring Mistakes", tag: "Reel 7", fields: VIDEO_FIELDS },
     { id: "v8", kind: "Comparison", short: "Same Face, 3 Lights", title: "Same Face, 3 Lights", tag: "Reel 8", fields: VIDEO_FIELDS },
     { id: "v9", kind: "Entertainment", short: "Client Translator", title: "Client Translator", tag: "Reel 9 · Skit", fields: VIDEO_FIELDS },
-    { id: "v10", kind: "Offer", short: "Chandelier of the Week", title: "Chandelier of the Week", tag: "Reel 10 · Weekly", fields: VIDEO_FIELDS }
+    { id: "v10", kind: "Offer", short: "Chandelier of the Week", title: "Chandelier of the Week", tag: "Reel 10 · Weekly", fields: VIDEO_FIELDS },
+    { id: "v11", kind: "Product", short: "KION Click", title: "KION Switch Click", tag: "Reel 11 · KION", fields: VIDEO_FIELDS }
   ],
   posts: [
     { id: "p1", kind: "Intro", short: "Meet The Store", title: "Meet Elborg Store", tag: "Post 1", fields: POST_FIELDS },
@@ -394,6 +395,38 @@ ${SITE}
 واتساب: ${PHONE}`,
     notes: `نحدد العرض والسعر مع العميل قبل كل حلقة.
 نفس القالب كل أسبوع عشان يتعرف عليه الجمهور.`
+  },
+
+  v11: {
+    concept: `فيديو منتج لمفاتيح وبرايز KION: الحيطة متشطبة حلو، وبالمفتاح العادي الشكل مش لايق. تكة واحدة وبنفس الحيطة والكادر يبقى مفتاح KION، فالفرق يبان من أول ثانيتين.
+الصوت هو بطل الفيديو (صوت التكة)، والتفاصيل في اللمس والخامة والألوان (أبيض وأسود) والبريزة من نفس الشكل.`,
+    script: `على الصوت واسمع التكة دي.
+
+دافع دم قلبك في الدهان والديكور، وجاي في الآخر تركب أي مفتاح؟ وخلاص.
+
+نفس الحيطة ونفس النور، بس KION غيرت الشكل كله.
+
+شيك في شكله، ناعم في إيدك، وتكته لوحدها حكاية.
+
+عندك الأبيض للي بيحب الهدوء، والأسود للي عايز حيطته تتكلم، ومعاه البريزة من نفس الشكل عشان البيت كله يبقى ماشي مع بعضه.
+
+متخليش آخر تفصيلة تبوظ اللي قبلها.
+
+ابعتلنا دلوقتي، واختار KION اللي يليق على بيتك.`,
+    caption: `تكة واحدة وهتعرف الفرق 🤌
+تعبت في اختيار الدهان والنور والعفش، متسيبش المفتاح للصدفة. KION هي اللمسة اللي بتقفل الشكل صح ✨
+ابعتلنا صورة حيطتك ونقولك أبيض ولا أسود.
+واتساب: ${PHONE}`,
+    notes: `• أول 3 ثواني: كلوز جداً على صباع بيدوس المفتاح، صوت التكة بس والنور بينور.
+• المشكلة: حيطة متشطبة حلو وعليها مفتاح عادي شكله مش لايق.
+• التحويل: مع تكة، نفس الحيطة ونفس الكادر بمفتاح KION.
+• التفاصيل: إيد بتمشي على الوش، وإضاءة جانبية تبين الخامة.
+• الألوان: أبيض ثم أسود، وكل نقلة على تكة.
+• النهاية: المفتاح والبريزة جنب بعض، ولوجو KION والخط الساخن 15793.
+• الصوت: سجلي التكة بمايك قريب، والمزيكا هادية وتبدأ بعد التحويل.
+• المدة: من 20 لـ 25 ثانية، مقاس 9:16.
+• أمان: التركيب يعمله فني والكهربا مفصولة.
+• راجعي رقم الخط الساخن (15793) مع العميل قبل ما يتكتب على الفيديو.`
   },
 
   /* ---------- POSTS ---------- */
@@ -708,7 +741,7 @@ function renderPlan() {
     ["الأسبوع 1", "نعرّفهم بنا ونكسب ثقتهم", [["يوم 1", "v1"], ["يوم 2", "p1"], ["يوم 4", "v2"], ["يوم 5", "p7"], ["يوم 7", "v3"]]],
     ["الأسبوع 2", "نصايح ومقارنات", [["يوم 9", "p10"], ["يوم 10", "v4"], ["يوم 12", "p5"], ["يوم 13", "v5"]]],
     ["الأسبوع 3", "نفتح باب العروض بخفة", [["يوم 16", "v6"], ["يوم 17", "p2"], ["يوم 19", "v7"], ["يوم 20", "p6"], ["يوم 22", "v8"]]],
-    ["الأسبوع 4", "إثبات وتفاعل", [["يوم 23", "p3"], ["يوم 25", "v9"], ["يوم 26", "p8"], ["يوم 28", "v10"], ["يوم 29", "p4"], ["يوم 30", "p9"]]]
+    ["الأسبوع 4", "إثبات وتفاعل", [["يوم 23", "p3"], ["يوم 24", "v11"], ["يوم 26", "v9"], ["يوم 27", "p8"], ["يوم 28", "v10"], ["يوم 29", "p4"], ["يوم 30", "p9"]]]
   ].forEach(function (wv) {
     var d = mk("div", "week");
     d.appendChild(mk("div", "week-head", "<b>" + wv[0] + "</b><span>" + wv[1] + "</span>"));
@@ -725,14 +758,14 @@ function renderPlan() {
     d.appendChild(ul); wk.appendChild(d);
   });
   w.appendChild(wk);
-  w.appendChild(mk("p", "note", "10 ريلز و10 بوستات في 30 يوم، تقريباً ريل كل 3 أيام وبوست بينهم. التواريخ مقترحة ونظبطها مع تاريخ البداية الفعلي."));
+  w.appendChild(mk("p", "note", "11 ريل و10 بوستات في 30 يوم، تقريباً ريل كل 3 أيام وبوست بينهم. التواريخ مقترحة ونظبطها مع تاريخ البداية الفعلي."));
   box.appendChild(w);
 
   // summary
   var sm = mk("section"); sm.appendChild(secHead("ملخص كل اللي هنعمله", "At a Glance"));
   var two = mk("div", "two");
-  var v = mk("div", "sum"); v.appendChild(mk("h3", "", "10 Videos"));
-  v.appendChild(listLinks(["v1","v2","v3","v4","v5","v6","v7","v8","v9","v10"], true));
+  var v = mk("div", "sum"); v.appendChild(mk("h3", "", "11 Videos"));
+  v.appendChild(listLinks(["v1","v2","v3","v4","v5","v6","v7","v8","v9","v10","v11"], true));
   var po = mk("div", "sum"); po.appendChild(mk("h3", "", "10 Posts"));
   po.appendChild(listLinks(["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10"], true));
   var wb = mk("div", "sum"); wb.appendChild(mk("h3", "", "Website · 19 Covers"));
