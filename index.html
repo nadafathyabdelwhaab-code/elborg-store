@@ -129,6 +129,9 @@ main { max-width: 880px; margin: 0 auto; padding: 44px 24px 90px; }
 .copy { font: inherit; font-size: 14px; cursor: pointer; padding: 0 16px; border: 1px solid var(--blue-soft); border-radius: 999px; background: transparent; color: var(--fg); }
 .copy:hover { background: var(--blue); border-color: var(--blue); }
 .text { white-space: pre-wrap; margin: 0; max-width: 68ch; }
+.optbar { padding: 14px 30px; background: #181b24; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); direction: ltr; font-family: var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); border-left: 5px solid var(--orange); }
+.fields .optbar:first-child { border-top: 0; }
+video.ref { width: 100%; max-width: 320px; border-radius: 6px; background: #000; display: block; }
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
 .pager button { font: inherit; cursor: pointer; padding: 2px 22px; border: 1px solid var(--blue-soft); border-radius: 999px; background: var(--bg); color: var(--fg); }
 .pager button:hover { background: var(--blue); border-color: var(--blue); }
@@ -189,6 +192,20 @@ var TODAY_FIELDS = [
   ["caption", "Caption", "text"],
   ["notes", "Production Notes", "text"]
 ];
+var T1_FIELDS = [
+  ["h1", "Option 1 · The Click", "heading"],
+  ["concept", "Creative Concept", "text"],
+  ["script", "Script", "text"],
+  ["caption", "Caption", "text"],
+  ["notes", "Production Notes", "text"],
+  ["h2", "Option 2 · Shop Talk (Reference Style)", "heading"],
+  ["ref2", "Reference Link", "link"],
+  ["video2", "Reference Video", "video"],
+  ["analysis2", "What The Reference Does", "text"],
+  ["script2", "Script · Adapted for KION", "text"],
+  ["caption2", "Caption", "text"],
+  ["notes2", "Production Notes", "text"]
+];
 var POST_FIELDS = [
   ["brief", "Design Brief", "text"],
   ["copy", "Creative Copy", "text"],
@@ -205,7 +222,7 @@ var WEB_FIELDS = [
 var DATA = {
   plan: [ { id: "plan", short: "Plan", title: "30 Days Plan", tag: "Plan", fields: [] } ],
   today: [
-    { id: "t1", kind: "Product", short: "KION Click", title: "KION Switch Click", tag: "Today 1 · KION", fields: TODAY_FIELDS },
+    { id: "t1", kind: "Product", short: "KION Click", title: "KION Switch Click", tag: "Today 1 · KION", fields: T1_FIELDS },
     { id: "t2", short: "Video 2", title: "Video 2", tag: "Today 2", fields: TODAY_FIELDS },
     { id: "t3", short: "Video 3", title: "Video 3", tag: "Today 3", fields: TODAY_FIELDS }
   ],
@@ -443,10 +460,47 @@ ${SITE}
 • المدة: من 20 لـ 25 ثانية، مقاس 9:16.
 • أمان: التركيب يعمله فني والكهربا مفصولة.
 • راجعي رقم الخط الساخن (15793) مع العميل قبل ما يتكتب على الفيديو.`,
-    ref: ``
+    ref: ``,
+  ref2: `https://www.instagram.com/reel/DaBNidGuf2A/?hvrq=Y3BvZm81YTVzdmhn`,
+  video2: `reference-kion.mp4`,
+  analysis2: `المرجع: ريل من حساب elfadylighting، مدته حوالي 20 ثانية، وملوش سكريبت مكتوب. التحليل ده من الصورة ومن النصوص اللي على الشاشة، مش من الصوت.
+
+الهيكل:
+1) 0 لـ 5 ث: المقدم قاعد وسط كراتين المحل وماسك مفتاح، وعليه نص «شيك طقم مفاتيح وبرايز في السوق».
+2) 5 لـ 14 ث: كلوز على لوح مفاتيح أسود بيتميل قدام الضوء عشان تبان الحواف والسطح، ونص باسم المنتج وقلب أسود وأبيض.
+3) 14 لـ 17 ث: نفس الحركة على اللون الأبيض اللامع.
+4) 17 لـ 20 ث: المقدم يرجع ويطلب من المهتم بالأسعار يكتب كلمة محددة تحت في الكومنتات، ويتبعتله لستة الأسعار.
+
+هنستفيد منه في إيه:
+• الفيديو بيبيع الشكل واللون من غير شرح تقني، وده نفس منطق «المفتاح شكل مش أداة».
+• النهاية بتحوّل المشاهدة لتعليق، وده بيخدم هدف الشهر الأول (تفاعل وانتشار).
+• في لقطة الشاشة ظاهر 5,369 لايك و4,071 تعليق وقت التسجيل. ممكن يكون سببها طلب الكلمة، بس ده تخمين مش مؤكد.`,
+  script2: `مشهد 1: المقدم قاعد جنب حيطة المفاتيح وماسك مفتاح KION.
+«ده مش مجرد مفتاح... ده اللي هيغيّر شكل حيطتك.»
+نص على الشاشة: طقم مفاتيح وبرايز يغيّر شكل الحيطة
+
+مشهد 2: كلوز على اللوح الأسود، بيتميل ببطء ناحية الضوء.
+«الأسود... هادي وفخم، وملمسه ناعم في إيدك.»
+نص: KION أسود 🖤
+
+مشهد 3: كلوز على الأبيض بنفس الحركة.
+«والأبيض... بيليق على أي حاجة.»
+نص: KION أبيض 🤍
+
+مشهد 4: يرجع المقدم للكاميرا.
+«لو مهتم تعرف الأسعار، اكتب KION تحت في الكومنتات، وهنبعتلك الليستة على طول.»`,
+  caption2: `طقم مفاتيح وبرايز بيغيّر شكل الحيطة 🖤🤍
+اكتب KION في الكومنتات وهنبعتلك لستة الأسعار على طول.
+واتساب: ${PHONE}`,
+  notes2: `• المقدم: حد من فريق المحل قاعد وسط المنتجات، يتكلم لعدسة الكاميرا بشكل طبيعي.
+• لقطات المنتج: كلوز بإضاءة جانبية، والمفتاح بيتميل ببطء عشان تبان الحواف والملمس.
+• لازم نتأكد من الألوان والخامات المتاحة فعلاً من KION (الأبيض لامع ولا مطفي؟) قبل ما نكتبها في الفيديو.
+• لستة الأسعار لازم تكون جاهزة قبل النشر، ولازم حد يكون مسؤول عن الرد على الرسايل بسرعة.
+• ما ننسخش اسم المحل ولا لوجو الحساب اللي في المرجع، ولا كلامه. بناخد الفكرة والهيكل بس.
+• المدة 20 لـ 25 ثانية، مقاس 9:16.
+• أمان: التركيب يعمله فني والكهربا مفصولة.`
   },
-  t2: {},
-  t3: {},
+
 
   /* ---------- POSTS ---------- */
   p1: {
@@ -857,7 +911,14 @@ function render() {
   card.appendChild(head);
   var fs = el("div", "fields");
   it.fields.forEach(function (def) {
+    if (def[2] === "heading") { fs.appendChild(el("div", "optbar", def[1])); return; }
     var v = vals[def[0]];
+    if (def[2] === "video" && v) {
+      var vf = el("div", "field"); vf.appendChild(el("div", "field-top")); vf.firstChild.appendChild(el("h3", "", def[1]));
+      var vd = document.createElement("video"); vd.className = "ref"; vd.controls = true; vd.setAttribute("playsinline", ""); vd.preload = "metadata"; vd.src = v;
+      vd.addEventListener("error", function () { var n = el("p", "text", "الفيديو المرجعي متاح في نسخة المعاينة فقط. استخدمي لينك الريفرنس اللي فوق."); if (vd.parentNode) vd.parentNode.replaceChild(n, vd); }, true);
+      vf.appendChild(vd); fs.appendChild(vf); return;
+    }
     if (v) fs.appendChild(field(def, v));
   });
   if (!fs.children.length) { var emp = el("div", "field"); emp.appendChild(el("p", "text", "السكريبت والريفرنس هيتضافوا هنا.")); fs.appendChild(emp); }
